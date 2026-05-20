@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "san-engine"
+version = "0.1.0"
+description = "SAN AI engine package without the FastAPI HTTP layer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.0",
+    "langchain>=1.2.15",
+    "langchain-openai>=1.1.16",
+    "lxml>=5.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.14.0",
+    "python-dotenv>=1.2.2",
+    "trafilatura>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "pillow>=11.0.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.15.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/san_engine"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
